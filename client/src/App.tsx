@@ -1,8 +1,8 @@
 import LandingPage from "./pages/LandingPage";
 import { createBrowserRouter } from "react-router-dom"
-import Toronto from "./pages/toronto";
-import NorthYork from "./pages/northyork";
-import Guelph from "./pages/guelph";
+import Toronto from "./pages/Toronto";
+import NorthYork from "./pages/Northyork";
+import Guelph from "./pages/Guelph";
 
 
 export const router = createBrowserRouter([
