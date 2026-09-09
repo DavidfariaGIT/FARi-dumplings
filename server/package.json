@@ -10,15 +10,17 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "tsx": "^4.23.13",
     "typescript": "^7.0.2"
   }
 }
