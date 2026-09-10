@@ -5,6 +5,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { getRestaurants } from "../api";
 
 type AuthContextProps = {
   children: ReactNode;
@@ -28,9 +29,11 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
   const [data, setData] = useState<[]>([]);
 
   useEffect((): void => {
-    fetch("http://localhost:8000/gallery")
-      .then((res) => res.json())
-      .then((data) => setData(data.gallery));
+    const getRestaurantsApi = async () => {
+     const data = await getRestaurants() 
+     setData(data)
+    }
+    getRestaurantsApi()
   }, []);
 
   const photos: string[] = data.map((p: Photo) => p.image.slice(6));

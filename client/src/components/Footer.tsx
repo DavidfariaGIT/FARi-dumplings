@@ -3,7 +3,7 @@ import type {JSX} from 'react'
 export default function Footer():JSX.Element {
   return (
     <footer className="footer h-35 flex justify-between items-center bg-[#726F4E] px-12">
-        <div><h3 className="text-[1.5rem] font-bold text-[#ffff7c] mr-7 mb-2 p-0 h-full mb-8">
+        <div><h3 className="text-[1.5rem] font-bold text-[#ffff7c] mr-7  p-0 h-full mb-8">
           FARi-Dumplings
         </h3> 
         <p className='text-[#ffff7c] font-light text-[0.8em]'>Copyright © 2026, FariaDev</p>
