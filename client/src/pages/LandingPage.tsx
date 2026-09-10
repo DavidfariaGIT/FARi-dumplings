@@ -1,18 +1,28 @@
 
 import MenuContext from "../components/MenuContext";
+import Carousel from "../components/Carousel";
 import { useEffect, useState } from "react";
+
+type Photo = {
+  id:number
+  location: string
+  restaurants: string
+  image:string
+}
 
 export default function LandingPage() {
   const [data, setData] = useState([])
 
-  useEffect(() => {
+  //derived state
+  const photos:string[] = data.map((p:Photo)=> p.image.slice(6))
+
+  useEffect(():void => {
     fetch("http://localhost:8000/gallery") 
     .then(res => res.json())
-    .then(data => setData(data))
+    .then(data => setData(data.gallery))
   }, [])
 
-  console.log(data)
-
+  
   return (
     <>
     <header className="background-img h-125 w-full flex justify-between">
@@ -26,6 +36,7 @@ export default function LandingPage() {
       </div>
     </header>
     <MenuContext />
+    <Carousel photoPath={photos} />
     </>
   );
 }
