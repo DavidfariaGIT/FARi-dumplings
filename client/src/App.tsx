@@ -3,12 +3,21 @@ import { createBrowserRouter } from "react-router-dom"
 import Toronto from "./pages/Toronto";
 import NorthYork from "./pages/Northyork";
 import Guelph from "./pages/Guelph";
+import RootLayout from "./components/RootLayout";
+
 
 
 export const router = createBrowserRouter([
+  { 
+    element: <RootLayout />,
+    children: [
   {
     path: '/',
-    element: <LandingPage />,
+    element: (
+      <>
+      <LandingPage />
+      </>
+    )
   },
   {
     path: "/toronto",
@@ -20,4 +29,5 @@ export const router = createBrowserRouter([
     path: "/guelph",
     element: <Guelph/>
   }
-])
+]
+}])
