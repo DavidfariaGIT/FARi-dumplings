@@ -1,0 +1,50 @@
+import {
+  createContext,
+  useContext,
+  type ReactNode,
+  useEffect,
+  useState,
+} from "react";
+
+type AuthContextProps = {
+  children: ReactNode;
+};
+
+type Photo = {
+  id: number;
+  location: string;
+  restaurants: string;
+  image: string;
+};
+
+export type AuthContextType = {
+  photos: string[];
+  torontoRestaurants: Photo[];
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export const AuthContextProvider = ({ children }: AuthContextProps) => {
+  const [data, setData] = useState<[]>([]);
+
+  useEffect((): void => {
+    fetch("http://localhost:8000/gallery")
+      .then((res) => res.json())
+      .then((data) => setData(data.gallery));
+  }, []);
+
+  const photos: string[] = data.map((p: Photo) => p.image.slice(6));
+  const torontoRestaurants: Photo[] = data.filter(
+    (r: Photo) => r.location === "Toronto",
+  );
+
+  return (
+    <AuthContext.Provider value={{ photos, torontoRestaurants }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = (): AuthContextType | null => {
+  return useContext(AuthContext);
+};

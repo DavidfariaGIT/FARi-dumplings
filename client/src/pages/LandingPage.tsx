@@ -1,28 +1,17 @@
 
 import MenuContext from "../components/MenuContext";
 import Carousel from "../components/Carousel";
-import { useEffect, useState } from "react";
+import { useAuth, type AuthContextType } from '../context/AuthContext'
 
-type Photo = {
-  id:number
-  location: string
-  restaurants: string
-  image:string
-}
 
 export default function LandingPage() {
-  const [data, setData] = useState([])
+  const auth:AuthContextType | null = useAuth()
 
-  //derived state
-  const photos:string[] = data.map((p:Photo)=> p.image.slice(6))
+  if(!auth) {
+    return null
+  }
+  const { photos } = auth 
 
-  useEffect(():void => {
-    fetch("http://localhost:8000/gallery") 
-    .then(res => res.json())
-    .then(data => setData(data.gallery))
-  }, [])
-
-  
   return (
     <>
     <header className="background-img h-125 w-full flex justify-between">
