@@ -10,7 +10,7 @@ type AuthContextProps = {
   children: ReactNode;
 };
 
-type Photo = {
+export type Photo = {
   id: number;
   location: string;
   restaurants: string;
