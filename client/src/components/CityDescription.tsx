@@ -1,6 +1,6 @@
 import type {JSX} from "react"
 type CityDescProps = {
-    city: string
+    city: string | JSX.Element
 }
 
 export default function CityDescription({city}: CityDescProps):JSX.Element {

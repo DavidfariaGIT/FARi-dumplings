@@ -32,9 +32,9 @@ export default function MenuContext(): JSX.Element {
         </Link>
       </nav>
       <div className="min-h-50 w-full flex justify-center mt-6 p-3 mr-15">
-      <CityDescription city={hovered}/>
+      <CityDescription city={hovered === "" ? <p className="text-[1.1em] text-[#ffff7c] ml-20 mt-5 w-[70%] font-light">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
       </div>
-        <p className="ml-auto mr-9 text-[#FFFFFF] font-light opacity-75 mb-6">the cities me and audrey explored the most</p>
+        <p className="ml-auto mr-9 text-[#FFFFFF] font-light opacity-90 mb-6">the cities me and audrey explored the most</p>
     </section>
   );
 }
