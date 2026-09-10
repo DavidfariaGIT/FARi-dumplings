@@ -1,4 +1,5 @@
 import type {JSX} from 'react'
+import {Link} from "react-router-dom"
 
 export default function Footer():JSX.Element {
   return (
@@ -9,9 +10,9 @@ export default function Footer():JSX.Element {
         <p className='text-[#ffff7c] font-light text-[0.8em]'>Copyright © 2026, FariaDev</p>
         </div>
         <nav className='flex flex-col gap-2'>
-          <li className='list-none text-[#ffff7c] hover:text-[#f8f8b9] cursor-pointer'>home</li>
-          <li className='list-none text-[#ffff7c] hover:text-[#f8f8b9] cursor-pointer' >about</li>
-          <li className='list-none text-[#ffff7c] hover:text-[#f8f8b9] cursor-pointer' >AI recs</li>
+          <Link to="/"><li className='list-none text-[#ffff7c] hover:text-[#f8f8b9] cursor-pointer'>home</li></Link>
+          <Link to="/about"><li className='list-none text-[#ffff7c] hover:text-[#f8f8b9] cursor-pointer'>about</li></Link>
+          <Link to="/recs"><li className='list-none text-[#ffff7c] hover:text-[#f8f8b9] cursor-pointer'>AI recs</li></Link>
         </nav>    
     </footer>
   )

@@ -19,8 +19,9 @@ export type Photo = {
 };
 
 export type AuthContextType = {
-  photos: string[];
-  torontoRestaurants: Photo[];
+  photos: string[]
+  torontoRestaurants: Photo[]
+  guelphRestaurants: Photo[]
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -37,12 +38,15 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
   }, []);
 
   const photos: string[] = data.map((p: Photo) => p.image.slice(6));
-  const torontoRestaurants: Photo[] = data.filter(
+  const torontoRestaurants:Photo[] = data.filter(
     (r: Photo) => r.location === "Toronto",
   );
+  const guelphRestaurants:Photo[] = data.filter(
+    (r: Photo) => r.location === "Guelph"
+  )
 
   return (
-    <AuthContext.Provider value={{ photos, torontoRestaurants }}>
+    <AuthContext.Provider value={{ photos, torontoRestaurants, guelphRestaurants }}>
       {children}
     </AuthContext.Provider>
   );
