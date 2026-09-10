@@ -1,7 +1,39 @@
+import { useAuth, type Photo, type AuthContextType } from "../context/AuthContext"
+import type {JSX} from "react"
+import {Link} from "react-router-dom"
+
+
 export default function Guelph() {
+  const auth:AuthContextType | null = useAuth()
+
+  if(!auth) {
+    return null
+  }
+
+  const { guelphRestaurants } = auth
+
+  const renderRest: JSX.Element[] = guelphRestaurants.map((r:Photo):JSX.Element => {
+    return( <div className="bg-[#2e2412] h-50 w-80 hover:scale-108 hover:bg-[#b7a381] hover:shadow-[0_35px_35px_rgba(0,0,0,0.15)]" key={r.id}>
+            <Link className="flex flex-col w-full h-full justify-end items-center relative" to={`/${r.restaurants}`}>
+            <h2 className="text-red-400 text-[2em] font-medium absolute bottom-31">{r.restaurants}</h2>
+            <img className="w-48 h-35 object-cover" src={r.image.slice(6)}/>
+            </Link>
+            </div>
+    )
+  })
+
   return (
-    <div>
-        <h1 className="text-blue-400 font-bold">this is the Guelph page</h1>
+    <>
+    <section>
+      <div className="guelph-image h-90 w-full flex justify-center items-center">
+       <h1 className="text-red-400 text-[6em] mt-50 font-[--playfair]">Guelph</h1>
+      </div>
+    </section>
+    <section className="toronto-container bg-[#594A2D] py-20 flex justify-center">
+    <div className="flex flex-col gap-5">
+    {renderRest}
     </div>
+    </section>
+    </>
   )
 }

@@ -5,6 +5,7 @@ import NorthYork from "./pages/Northyork";
 import Guelph from "./pages/Guelph";
 import RootLayout from "./components/RootLayout";
 import RestaurantsDetail from "./components/RestaurantsDetail";
+import About from "./components/About"
 
 
 
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
   },{
     path: "/guelph",
     element: <Guelph/>
+  },
+  {
+    path: "/about",
+    element: <About />
   },
   {
     path: "/:city",
