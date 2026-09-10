@@ -21,13 +21,13 @@ export default function Carousel({ photoPath }: CarouselProps): JSX.Element {
   };
 
   useEffect(() => {
-    const scrollInterval = setInterval(autoScroll, 20);
-    return () => {
+    const scrollInterval:number = setInterval(autoScroll, 20);
+    return ():void => {
       clearInterval(scrollInterval);
     };
   }, [autoScroll]);
 
-  const renderPhotos = photoPath.map((p, index) => {
+  const renderPhotos:JSX.Element[] = photoPath.map((p:string, index:number):JSX.Element => {
     return <img key={index} className="flex-[33%]" src={p} />;
   });
 

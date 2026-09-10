@@ -7,7 +7,7 @@ export default function MenuContext(): JSX.Element {
   const [hovered, setHovered] = useState<string>("");
 
   return (
-    <section onMouseLeave={() => setHovered("")} className="h-85.5 bg-[#726F4E] flex flex-col justify-center items-center">
+    <section onMouseLeave={():void => setHovered("")} className="h-85.5 bg-[#726F4E] flex flex-col justify-center items-center">
       <nav  className="flex justify-around w-[90%] mt-7">
         <Link
           onMouseEnter={() => setHovered("Toronto")}
