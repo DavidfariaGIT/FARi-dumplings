@@ -5,7 +5,7 @@ import NorthYork from "./pages/Northyork";
 import Guelph from "./pages/Guelph";
 import RootLayout from "./components/RootLayout";
 import RestaurantsDetail from "./components/RestaurantsDetail";
-import About from "./components/About"
+import About from "./pages/About"
 
 
 

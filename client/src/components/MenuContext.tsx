@@ -11,30 +11,30 @@ export default function MenuContext(): JSX.Element {
       <nav  className="flex justify-around w-[90%] mt-7">
         <Link
           onMouseEnter={() => setHovered("Toronto")}
-          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9]"
+          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5"
           to="/toronto"
         >
           [ Toronto ]
         </Link>
         <Link
           onMouseEnter={() => setHovered("NorthYork")}
-          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9]"
+          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5"
           to="/northyork"
         >
           [ North York ]
         </Link>
         <Link
           onMouseEnter={() => setHovered("Guelph")}
-          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9]"
+          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5"
           to="/guelph"
         >
           [ Guelph ]
         </Link>
       </nav>
       <div className="min-h-50 w-full flex justify-center mt-6 p-3 mr-15">
-      <CityDescription city={hovered === "" ? <p className="text-[1.1em] text-[#ffff7c] ml-20 mt-5 w-[70%] font-light">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
+      <CityDescription city={hovered === "" ? <p className="text-[1.1em] text-[#ffff7c] ml-20 mt-5 w-[70%] font-light md:text-[1.3em] md:ml-32">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
       </div>
         <p className="ml-auto mr-9 text-[#FFFFFF] font-light opacity-90 mb-6">the cities me and audrey explored the most</p>
     </section>
-  );
+  ); 
 }
