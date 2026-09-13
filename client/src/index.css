@@ -42,7 +42,7 @@ body {
     content: "";
     background-image: url("src/assets/toronto-sky.png");
     background-position: center;
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat; 
     filter: blur(2px);
     width: 100%;
@@ -62,7 +62,7 @@ body {
     content: "";
     background-image: url("src/assets/northyork-sky.png");
     background-position: center;
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat; 
     filter: blur(2px);
     width: 100%;
@@ -82,7 +82,7 @@ body {
     content: "";
     background-image: url("src/assets/guelph-sky.png");
     background-position: center;
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat; 
     filter: blur(2px);
     width: 100%;
