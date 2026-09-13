@@ -34,7 +34,7 @@ export default function Carousel({ photoPath }: CarouselProps): JSX.Element {
   return (
     <div
       ref={carouselContainer}
-      className="flex h-70 max-w-full scroll-smooth scrollbar-none overflow-scroll"
+      className="flex h-70 lg:h-90 max-w-full scroll-smooth scrollbar-none overflow-scroll"
     >
       {renderPhotos}
     </div>

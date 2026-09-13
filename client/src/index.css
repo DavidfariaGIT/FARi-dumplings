@@ -92,11 +92,10 @@ body {
 }
 
 
-
-
 .toronto-container {
     background-image: url("src/assets/toronto-sketch.png");
     background-position: bottom;
+    background-size: cover;
     background-blend-mode: darken;
     background-repeat: no-repeat;
     position: relative;
