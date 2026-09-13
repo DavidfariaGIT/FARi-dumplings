@@ -32,9 +32,9 @@ export default function RestaurantsDetail() {
   return (
     <section className="bg-[#726F4E]">
       {renderDetails}
-      <div className="h-63 lg:h-80 bg-amber-950 px-12 py-12 lg:p-20 flex flex-col justify-center items-start">
-        <h2 className="font-bold text-white mb-2">Example:</h2>
-        <p className="text-white opacity-90">Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi velit facilis soluta in veritatis repellat consectetur nobis. Similique voluptate veritatis vel nobis vero deserunt porro provident obcaecati, quod placeat perferendis?</p>
+      <div className="h-63 lg:h-80 xl:h-85 bg-amber-950 px-12 py-12 lg:p-20 xl:p-30 flex flex-col justify-center items-start">
+        <h2 className="font-bold text-white mb-2 xl:text-[1.8rem]">Example:</h2>
+        <p className="text-white opacity-90 xl:text-[1.2rem]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi velit facilis soluta in veritatis repellat consectetur nobis. Similique voluptate veritatis vel nobis vero deserunt porro provident obcaecati, quod placeat perferendis?</p>
       </div>
     </section>
   );
