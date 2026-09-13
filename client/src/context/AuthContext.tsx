@@ -16,6 +16,7 @@ export type Photo = {
   location: string;
   restaurants: string;
   image: string;
+  description: string;
 };
 
 export type AuthContextType = {
