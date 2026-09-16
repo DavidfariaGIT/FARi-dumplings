@@ -7,11 +7,11 @@ export default function MenuContext(): JSX.Element {
   const [hovered, setHovered] = useState<string>("");
 
   return (
-    <section onMouseLeave={():void => setHovered("")} className="h-85.5 lg:h-100 bg-[#726F4E] flex flex-col justify-center items-center">
+    <section onMouseLeave={():void => setHovered("")} className="h-85.5 lg:h-100 2xl:h-130 2xl:py-20 bg-[#726F4E] flex flex-col justify-center items-center">
       <nav  className="flex justify-around w-[90%] mt-7 xl:pb-5">
         <Link
           onMouseEnter={() => setHovered("Toronto")}
-          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5 lg:text-[1.6rem] lg:mt-4"
+          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5 2xl:mt-0 lg:text-[1.6rem] lg:mt-4 2xl:text-[2rem]"
           to="/toronto"
         >
           [ Toronto ]
@@ -25,14 +25,14 @@ export default function MenuContext(): JSX.Element {
         </Link>
         <Link
           onMouseEnter={() => setHovered("Guelph")}
-          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5 lg:text-[1.6rem] lg:mt-4"
+          className="text-[#ffff7c] font-light hover:scale-120 hover:text-[#f8f8b9] md:text-[1.3rem] md:mt-5.5 lg:text-[1.6rem] lg:mt-4 2xl:text-[2rem]"
           to="/guelph"
         >
           [ Guelph ]
         </Link>
       </nav>
-      <div className="min-h-50 w-full flex justify-center mt-6 p-3 mr-15 lg:mr-12 xl:mr-5">
-      <CityDescription city={hovered === "" ? <p className="text-[1.1em] text-[#ffff7c] ml-20 mt-5 w-[70%] font-light md:text-[1.3rem] md:ml-32 lg:text-[1.6rem] lg:ml-40">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
+      <div className="min-h-50 w-full flex justify-center mt-6 p-3 ml-5">
+      <CityDescription city={hovered === "" ? <p className="text-[1.1em] text-[#ffff7c] ml-20 mt-5 w-[70%] font-light md:text-[1.3rem] md:ml-32 lg:text-[1.6rem]">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
       </div>
         <p className="ml-auto mr-9 text-[#FFFFFF] font-light opacity-90 mb-6 xl:mt-4">the cities me and audrey explored the most</p>
     </section>
