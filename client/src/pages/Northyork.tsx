@@ -4,18 +4,18 @@ import {Link} from "react-router-dom"
 
 
 export default function NorthYork() {
-  const auth:AuthContextType | null = useAuth()
+  const auth: AuthContextType | null = useAuth()
 
   if(!auth) {
     return null
   }
 
-  const { torontoRestaurants } = auth
+  const { northYorkRestaurants } = auth
 
-  const renderRest: JSX.Element[] = torontoRestaurants.map((r:Photo):JSX.Element => {
+  const renderRest: JSX.Element[] = northYorkRestaurants.map((r:Photo):JSX.Element => {
     return( <div className="bg-[#76613c] h-50 w-80 md:h-65 md:w-120 lg:h-60 lg:w-100 xl:h-50 xl:w-90 hover:scale-108 hover:bg-[#fae8c7] hover:shadow-[0_35px_35px_rgba(0,0,0,0.15)]" key={r.id}>
             <Link className="flex flex-col w-full h-full justify-end items-center relative" to={`/${r.restaurants}`}>
-            <h2 className="text-blue-300 text-[2.5em] font-medium absolute bottom-30 md:bottom-38 md:text-[3.5rem] xl:bottom-30 xl:text-[2.8rem]">{r.restaurants}</h2>
+            <h2 className="text-blue-300 text-[2.2em] font-medium absolute bottom-30 md:bottom-38 md:text-[3.5rem] xl:bottom-30 xl:text-[2.8rem]">{r.restaurants}</h2>
             <img className="w-48 h-35  md:w-80 md:h-45 object-cover lg:w-70 xl:w-68 xl:h-35" src={r.image.slice(6)}/>
             </Link>
             </div>

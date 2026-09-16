@@ -2,6 +2,7 @@
 import MenuContext from "../components/MenuContext";
 import Carousel from "../components/Carousel";
 import { useAuth, type AuthContextType } from '../context/AuthContext'
+import {Link} from 'react-router-dom'
 
 
 export default function LandingPage() {
@@ -14,12 +15,13 @@ export default function LandingPage() {
 
   return (
     <>
-    <header className="background-img h-125 w-full flex justify-between">
-      <div className="w-25 ml-7 mt-5 lg:w-3.5 xl:w-35">
-        <p className="text-[#ffff7c] text-[1.3em]/[1.25] font-light md:text-[1.5rem] lg:text-[2rem]">Faria and Audreys eats</p>
+    <header className="background-img h-125 2xl:h-160 w-screen flex flex-col justify-between">
+      <div className="mt-5 px-7 w-full flex justify-evenly">
+        <p className="text-[#ffff7c] w-[22%] text-[1.3em]/[1.35] font-light md:text-[1.5rem] lg:text-[2rem] mr-auto">Faria and Audreys eats</p>
+        <div className="bg-[#ffff7c] hover:bg-[#f8f8b9] hover:scale-110 py-1 px-3 text-center rounded-sm h-8 cursor-pointer"><Link to="/signup">Sign Up</Link></div>
       </div>
-      <div className="p-2 flex justify-end items-end h-full">
-        <h1 className="text-[3rem] font-bold text-[#ffff7c] mr-7 mb-2 p-0 md:text-[4rem] lg:text-[5rem]">
+      <div className="flex justify-end items-end">
+        <h1 className="text-[3rem] font-bold text-[#ffff7c] pr-7 mb-2 p-0 md:text-[4rem] lg:text-[5rem] 2xl:text-[8em]">
           FARi-Dumplings
         </h1>
       </div>

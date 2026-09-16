@@ -28,8 +28,8 @@ export default function CityDescription({city}: CityDescProps):JSX.Element {
     }
 
   return (
-    <div>
-      <h1>{city}</h1>
+    <div className="text-center">
+      {city} 
     </div>
   )
 }
