@@ -5,6 +5,7 @@
     "outDir": "dist",
      "module": "node16",
      "moduleResolution": "node16",
-     "esModuleInterop": true, 
-  }
+     "typeRoots": ["./node_modules/@types", "./src/types"],
+  },
+  "include": ["src/**/*"]
 }

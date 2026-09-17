@@ -5,19 +5,24 @@ import { useAuth, type AuthContextType } from '../context/AuthContext'
 import {Link} from 'react-router-dom'
 
 
+
 export default function LandingPage() {
   const auth:AuthContextType | null = useAuth()
+ 
 
   if(!auth) {
     return null
   }
-  const { photos } = auth 
+  const { photos, user } = auth 
+
+  const username = user?.username
 
   return (
     <>
     <header className="background-img h-125 2xl:h-160 w-screen flex flex-col justify-between">
       <div className="mt-5 px-7 w-full flex justify-evenly">
         <p className="text-[#ffff7c] w-[22%] text-[1.3em]/[1.35] font-light md:text-[1.5rem] lg:text-[2rem] mr-auto">Faria and Audreys eats</p>
+        {username ? <p className="text-[#ffff7c] mr-3">welcome {username}</p> : <p className="text-[#ffff7c] mr-3">welcome guest</p>}
         <div className="bg-[#ffff7c] hover:bg-[#f8f8b9] hover:scale-110 py-1 px-3 text-center rounded-sm h-8 cursor-pointer"><Link to="/signup">Sign Up</Link></div>
       </div>
       <div className="flex justify-end items-end">
