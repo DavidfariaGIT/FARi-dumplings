@@ -22,10 +22,11 @@ export default function Signup() {
         _prevState: SignUpState,
         formData: FormData,
     ):Promise<SignUpState> => {
+        const username = formData.get('username') as string
         const email = formData.get('email') as string 
         const password = formData.get('password') as string 
 
-        const result = await signUp(email, password)
+        const result = await signUp(username, email, password)
 
         if(!result.success) {
             return { error: result.error || 'sign up failed'}
@@ -44,6 +45,8 @@ return (
     <h1 className="text-[#ffff7c] text-[2rem] text-center font-bold">Register</h1>
     </div>
     <form action={formAction} className="flex flex-col justify-center items-center gap-2 bg-[#726F4E] h-[65%] w-[80%] mt-10 py-20">
+        <label htmlFor="username" className="text-[#ffff7c] text-[1.5em]" >Username</label>
+        <input type="text" id="username" name="username" placeholder="johnsmith" className="text-left pl-2 bg-[#d0ca8b] py-2 w-60" required/>
         <label htmlFor="email" className="text-[#ffff7c] text-[1.5em]" >Email</label>
         <input type="email" id="email" name="email" placeholder="johnsmith@gmail.com" className="text-left pl-2 bg-[#d0ca8b] py-2 w-60" required/>
         <label htmlFor="password" className="text-[#ffff7c] text-[1.5em]">Password</label>

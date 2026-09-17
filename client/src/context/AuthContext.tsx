@@ -30,21 +30,38 @@ export type AuthContextType = {
   torontoRestaurants: Photo[];
   guelphRestaurants: Photo[];
   northYorkRestaurants: Photo[];
-  signUp:(email:string, password:string) => Promise<AuthResult>;
+  signUp:(username:string, email:string, password:string) => Promise<AuthResult>;
+  user: null | AuthCheckType
+
 };
+
+type AuthCheckType = {
+  isLoggedIn: boolean
+  username: string
+}
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthContextProvider = ({ children }: AuthContextProps) => {
   const [data, setData] = useState<[]>([]);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<null | AuthCheckType>(null);
+
+
 
   useEffect((): void => {
     const getRestaurantsApi = async () => {
       const data = await getRestaurants();
       setData(data);
+    const username = await checkAuth()
+    if(username) {
+      setUser({
+        isLoggedIn: true,
+        username: String(username)
+      })
+    }
     };
     getRestaurantsApi();
+    
   }, []);
 
   const photos: string[] = data.map((p: Photo) => p.image.slice(6));
@@ -58,12 +75,44 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
     (r: Photo) => r.location === "North York",
   );
 
-  const signUp = async (email: string, password: string): Promise<AuthResult> => {
+   const checkAuth = async ():Promise<boolean | string>  =>  {
+    try {
+      const res = await fetch('http://localhost:8000/api/auth/me', {
+      credentials: "include",
+      })
+
+      if(!res.ok) {
+        console.warn('unexpected result', res.status)
+        return false
+      }
+
+      const user: AuthCheckType = await res.json()
+      if (!user.isLoggedIn) {
+        return false
+      }
+
+      setUser(user)
+      return user.username
+    
+    } catch(error) {
+      if (error instanceof Error) {
+        console.log(error, 'auth check failed')
+      }
+      return false 
+    }
+  }
+
+  useEffect(() => {
+    console.log("auth user changed", user)
+  }, [user])
+
+  const signUp = async (username: string, email: string, password: string): Promise<AuthResult> => {
     try {
       const res = await fetch("http://localhost:8000/api/auth/register", {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        credentials: "include",
+        body: JSON.stringify({ username, email, password }),
       });
 
       if (!res.ok) {
@@ -71,15 +120,16 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
         return { success: false, error: data.error };
       }
 
-      const data = await res.json();
-      console.log(data)
-      setUser(data.user);
+      await res.json();
+      await checkAuth();
       return { success: true};
     } catch (error) {
       console.log("error signing user up", error);
       return { success: false, error: 'network error'}
     }
   };
+
+
 
   return (
     <AuthContext.Provider
@@ -88,7 +138,8 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
         torontoRestaurants,
         guelphRestaurants,
         northYorkRestaurants,
-        signUp
+        signUp,
+        user
       }}
     >
       {children}
