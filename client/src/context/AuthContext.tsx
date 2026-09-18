@@ -8,6 +8,7 @@ import {
 import { getRestaurants } from "../api";
 
 
+
 type AuthContextProps = {
   children: ReactNode;
 };
@@ -32,7 +33,8 @@ export type AuthContextType = {
   guelphRestaurants: Photo[];
   northYorkRestaurants: Photo[];
   signUp:(username:string, email:string, password:string) => Promise<AuthResult>;
-  signIn:(email:string, password:string) => Promise<AuthResult>
+  signIn:(email:string, password:string) => Promise<AuthResult>;
+  signOut:() => Promise<AuthResult>
   user: null | AuthCheckType
 
 };
@@ -47,8 +49,6 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export const AuthContextProvider = ({ children }: AuthContextProps) => {
   const [data, setData] = useState<[]>([]);
   const [user, setUser] = useState<null | AuthCheckType>(null);
-
-
 
   useEffect((): void => {
     const getRestaurantsApi = async () => {
@@ -104,9 +104,6 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
     }
   }
 
-  useEffect(() => {
-    console.log("auth user changed", user)
-  }, [user])
 
   const signUp = async (username: string, email: string, password: string): Promise<AuthResult> => {
     try {
@@ -155,6 +152,27 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
   }
 
 
+  const signOut = async (): Promise<AuthResult> => {
+    try {
+      const res = await fetch("http://localhost:8000/api/auth/logout", {
+        credentials: "include",
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        return { success: false, error: data.error || 'logout failed' };
+      }
+
+      setUser(null);
+      return { success: true };
+    } catch (error) {
+      console.log("error signing out", error);
+      return { success: false, error: 'network error' };
+    }
+  }
+
+
 
   return (
     <AuthContext.Provider
@@ -165,6 +183,7 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
         northYorkRestaurants,
         signUp,
         signIn,
+        signOut,
         user
       }}
     >
