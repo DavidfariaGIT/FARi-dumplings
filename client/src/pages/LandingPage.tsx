@@ -23,7 +23,7 @@ export default function LandingPage() {
       <div className="mt-5 px-7 w-full flex justify-evenly">
         <p className="text-[#ffff7c] w-[22%] text-[1.3em]/[1.35] font-light md:text-[1.5rem] lg:text-[2rem] mr-auto">Faria and Audreys eats</p>
         {username ? <p className="text-[#ffff7c] mr-3">welcome {username}</p> : <p className="text-[#ffff7c] mr-3">welcome guest</p>}
-        <div className="bg-[#ffff7c] hover:bg-[#f8f8b9] hover:scale-110 py-1 px-3 text-center rounded-sm h-8 cursor-pointer"><Link to="/signup">Sign Up</Link></div>
+        <div className="bg-[#ffff7c] hover:bg-[#f8f8b9] hover:scale-110 py-1 px-3 text-center rounded-sm h-8 cursor-pointer"><Link to="/login">Log in</Link></div>
       </div>
       <div className="flex justify-end items-end">
         <h1 className="text-[3rem] font-bold text-[#ffff7c] pr-7 mb-2 p-0 md:text-[4rem] lg:text-[5rem] 2xl:text-[8em]">

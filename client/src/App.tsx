@@ -7,6 +7,7 @@ import RootLayout from "./components/RootLayout";
 import RestaurantsDetail from "./components/RestaurantsDetail";
 import About from "./pages/About"
 import Signup from "./pages/Signup";
+import Login from "./pages/Login"
 
 
 
@@ -42,6 +43,9 @@ export const router = createBrowserRouter([
   },{
     path:"/signup",
     element: <Signup />
+  },{
+    path:"/login",
+    element: <Login />
   }
 ]
 }])
