@@ -7,6 +7,7 @@ import {
 } from "react";
 import { getRestaurants } from "../api";
 
+
 type AuthContextProps = {
   children: ReactNode;
 };
@@ -31,6 +32,7 @@ export type AuthContextType = {
   guelphRestaurants: Photo[];
   northYorkRestaurants: Photo[];
   signUp:(username:string, email:string, password:string) => Promise<AuthResult>;
+  signIn:(email:string, password:string) => Promise<AuthResult>
   user: null | AuthCheckType
 
 };
@@ -120,7 +122,6 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
         return { success: false, error: data.error };
       }
 
-      await res.json();
       await checkAuth();
       return { success: true};
     } catch (error) {
@@ -128,6 +129,30 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
       return { success: false, error: 'network error'}
     }
   };
+
+  const signIn = async (email:string, password:string):Promise<AuthResult> => {
+    try{
+      const res = await fetch("http://localhost:8000/api/auth/login", {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json' 
+        },
+        credentials: "include", 
+        body: JSON.stringify({email, password})
+      })
+
+      const data = await res.json();
+
+      if(!res.ok) {
+        return { success: false, error: data.error};
+      }
+      await checkAuth();
+      return { success: true } 
+    } catch(error) {
+      console.log("error signing in", error);
+      return { success: false, error: 'network error'}
+    }
+  }
 
 
 
@@ -139,6 +164,7 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
         guelphRestaurants,
         northYorkRestaurants,
         signUp,
+        signIn,
         user
       }}
     >
