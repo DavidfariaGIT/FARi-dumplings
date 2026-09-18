@@ -78,3 +78,15 @@ export async function loginUser(req: Request, res: Response) {
         }
     }
 }
+
+export async function logoutUser(req: Request, res: Response) {
+    req.session.destroy((error) => {
+        if (error) {
+            console.error('logout error', error)
+            return res.status(500).json({ error: 'logout failed' })
+        }
+
+        res.clearCookie('connect.sid')
+        return res.json({ message: 'user succesfully logged out' })
+    })
+}
