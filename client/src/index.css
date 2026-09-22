@@ -5,6 +5,11 @@
   --font-playfair: "Playfair Display", sans-serif; 
 }
 
+
+html {
+    scroll-behavior: smooth;
+  }
+
 body {
     margin: 0;
     padding: 0;
@@ -99,4 +104,10 @@ body {
     background-blend-mode: darken;
     background-repeat: no-repeat;
     position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

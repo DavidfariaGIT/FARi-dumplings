@@ -6,10 +6,9 @@ import { useAuth, type AuthContextType } from '../context/AuthContext'
 import {Link, useNavigate} from 'react-router-dom'
 import { gsap } from 'gsap'
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 export default function LandingPage() {
   const auth:AuthContextType | null = useAuth()
@@ -21,23 +20,16 @@ export default function LandingPage() {
   useGSAP(() => {
    gsap.fromTo(".wrapper", 
     { y:-100 },
-    {y: 0, duration: 0.8 }
+    {y: 0, duration: 0.9 }
   ) 
   })
 
   useGSAP(() => {
    gsap.fromTo(".logo", 
-    { x: 300 },
-    {x: 0, duration: 0.8 }
+    { x: 500 },
+    {x: 0, duration: 0.9 }
   ) 
   })
-
-
-
-       
-
-  
-
 
   if(!auth) {
     return null
@@ -57,7 +49,7 @@ export default function LandingPage() {
   return (
     <>
     
-    <header ref={headerContainer} className="background-img h-[60vh] 2xl:h-160 w-full flex flex-col justify-between">
+    <header ref={headerContainer} className="background-img h-[45vh] 2xl:h-160 w-full flex flex-col justify-between">
        <div className="wrapper mt-5 px-7 w-full flex justify-evenly items-center">
         <p className="text-[#ffff7c] w-[50%] text-[1.2em]/[1.35] font-bold md:text-[1.5rem] lg:text-[2rem] mr-auto">Faria and Audreys eats</p>
         <div className="hidden sm:block">
