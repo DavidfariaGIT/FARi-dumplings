@@ -1,10 +1,22 @@
 import { useAuth, type Photo, type AuthContextType } from "../context/AuthContext"
 import type {JSX} from "react"
+import { useRef } from "react"
 import {Link} from "react-router-dom"
+import gsap from "gsap"
+import { useGSAP } from "@gsap/react"
 
 
 export default function Guelph() {
   const auth:AuthContextType | null = useAuth()
+  const wrapper = useRef<HTMLImageElement>(null)
+  const container = useRef<HTMLDivElement>(null)
+
+    useGSAP(() => {
+   gsap.to(wrapper.current, {
+    opacity: 1,
+    duration: 4,
+   })
+  }, { scope: container })
 
   if(!auth) {
     return null
@@ -15,10 +27,10 @@ export default function Guelph() {
 
 
   const renderRest: JSX.Element[] = guelphRestaurants.map((r:Photo):JSX.Element => {
-    return( <div className="bg-[#2e2412] h-50 w-80 md:h-65 md:w-120 lg:h-60 lg:w-100 xl:h-50 xl:w-90 hover:scale-108 hover:bg-[#b7a381] hover:shadow-[0_35px_35px_rgba(0,0,0,0.15)]" key={r.id}>
+    return( <div className="h-70 mt-10 w-[95%] mx-auto md:h-65 md:w-120 lg:h-60 lg:w-100 xl:h-50 xl:w-90 hover:scale-102 hover:shadow-[0_35px_35px_rgba(0,0,0,0.08)]" key={r.id}>
             <Link className="flex flex-col w-full h-full justify-end items-center relative" to={`/${r.restaurants}`}>
-            <h2 className="text-red-400 text-[2em] font-medium absolute bottom-31 md:bottom-39 md:text-[3.1rem] lg:bottom-40.5 lg:text-[2.5rem] xl:bottom-30 xl:text-[2.4rem]">{r.restaurants}</h2>
-            <img className="w-48 h-35 md:w-80 md:h-45 object-cover lg:w-70 xl:w-68 xl:h-35" src={r.image.slice(6)}/>
+            <img className="w-full h-85 md:w-80 md:h-45 object-cover lg:w-70 xl:w-68 xl:h-35" src={r.image.slice(6)}/>
+            <h2 className="text-red-400 ml-auto pr-5 py-4 text-[2em] font-medium md:text-[3.1rem] lg:bottom-40.5 lg:text-[2.5rem] xl:bottom-30 xl:text-[2.4rem]">{r.restaurants}</h2>
             </Link>
             </div>
     )
@@ -27,12 +39,15 @@ export default function Guelph() {
   return (
     <>
     <section>
-      <div className="guelph-image h-90 w-full flex justify-center items-center">
-       <h1 className="text-red-400 text-[6em] mt-50 lg:mt-40 font-[--playfair] md:text-[8rem]">Guelph</h1>
+      <div ref={container} className="guelph-image h-60 w-full flex justify-center items-center">
+       <h1 className="text-red-400 text-[9rem] mt-27 lg:mt-40 font-[--playfair] md:text-[8rem]">Guelph</h1>
       </div>
     </section>
-    <section className="toronto-container bg-[#594A2D] py-20 xl:py-40 flex justify-center">
-    <div className="flex flex-col lg:flex-row lg:w-screen lg:flex-wrap lg:justify-center gap-5 md:gap-10">
+    <section className="toronto-container bg-[#594A2D] py-10 xl:py-40 flex flex-col justify-center">
+    <div className="h-50 text-white w-100 mx-auto">
+      <p className="text-center mt-5">These restaurants are some of are favourites with great food and experience that we think is worth visitng</p>
+    </div>
+    <div ref={wrapper} className="wrapper flex flex-col lg:flex-row lg:w-screen lg:flex-wrap lg:justify-center gap-40 mt-10 md:gap-10 opacity-0">
     {renderRest}
     </div>
     </section>

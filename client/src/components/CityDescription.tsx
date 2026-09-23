@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 import type {JSX} from "react"
 import { gsap } from 'gsap'
 import { useGSAP } from "@gsap/react";
@@ -18,7 +18,7 @@ export default function CityDescription({city}: CityDescProps):JSX.Element {
 
    useGSAP(() => {
     const headerContainerExists = headerContainer.current?.querySelectorAll('.text-wrapper')
-    
+
     if(headerContainerExists?.length === 0) return 
     
     const split = SplitText.create(".text-wrapper", {
@@ -31,7 +31,7 @@ export default function CityDescription({city}: CityDescProps):JSX.Element {
     opacity: 0,
     y: 40,
     stagger: 0.05,
-    duration: 0.4,
+    duration: 0.3,
     ease: 'power3.out'
   })
 }, {scope: headerContainer, dependencies:[city]}
