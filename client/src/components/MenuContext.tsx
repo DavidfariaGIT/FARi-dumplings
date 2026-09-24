@@ -7,7 +7,7 @@ export default function MenuContext(): JSX.Element {
   const [hovered, setHovered] = useState<string>("");
 
   return (
-    <section onMouseLeave={():void => setHovered("")} className="h-85.5 lg:h-100 2xl:h-130 2xl:py-20 bg-[#726F4E] flex flex-col justify-center items-center">
+    <section onMouseLeave={():void => setHovered("")} className="h-85.5 lg:h-102 2xl:h-130 2xl:py-20 bg-[#726F4E] flex flex-col justify-center items-center">
       <nav  className="flex justify-around w-[90%] mt-7 xl:pb-5">
         <Link
           onMouseEnter={() => setHovered("Toronto")}
@@ -31,10 +31,10 @@ export default function MenuContext(): JSX.Element {
           [ Guelph ]
         </Link>
       </nav>
-      <div className="min-h-50 flex justify-center w-120 mt-6 py-6 px-5">
-      <CityDescription key={hovered} city={hovered === "" ? <p className="text-[1.1rem]/[2rem] text-[#ffff7c] mt-5 font-light md:text-[1.3rem] md:ml-32 lg:text-[1.6rem] will-change-transform">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
+      <div className="min-h-50 flex justify-center w-120 md:w-150 lg:w-200 xl:w-225 mt-6 py-6 px-5">
+      <CityDescription key={hovered} city={hovered === "" ? <p className="text-[1.1rem]/[2rem] text-[#ffff7c] mt-5 font-light md:text-[1.3rem] lg:text-[1.6rem] will-change-transform">hover the cities to find out the specific food you can expect from each place, and the history</p>: hovered}/>
       </div>
-        <p className="ml-auto mr-9 text-[#FFFFFF] font-light opacity-90 mb-6 xl:mt-4">the cities me and audrey explored the most</p>
+        <p className="ml-auto mr-9 text-[#FFFFFF] font-light opacity-90 mb-6 xl:mt-4 xl:text-[1.1rem]">the cities me and audrey explored the most</p>
     </section>
   ); 
 }
