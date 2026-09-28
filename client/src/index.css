@@ -5,6 +5,12 @@
   --font-playfair: "Playfair Display", sans-serif; 
 }
 
+@theme {
+    --breakpoint-3xl: 100rem;
+}
+
+
+
 
 html {
     scroll-behavior: smooth;
@@ -111,3 +117,4 @@ body {
     scroll-behavior: auto;
   }
 }
+

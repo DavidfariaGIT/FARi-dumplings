@@ -24,19 +24,19 @@ export default function RestaurantsDetail() {
     return (
       <Fragment key={r.id}>
     <div className="bg-[#1a0900]" key={r.id}>
-      <h1 className="text-[4em] font-bold text-[#ffff7c] text-center py-8 bg-[#726F4E]">{r.restaurants.toUpperCase()}</h1>
+      <h1 className="text-[4em] font-bold text-[#ffff7c] text-center py-8 bg-[#59563b]">{r.restaurants.toUpperCase()}</h1>
       <img className="w-screen lg:w-auto lg:m-auto max-h-130 brightness-75 lg:max-h-180" src={r.image.slice(6)} />
     </div>
-    <div className="lg:h-80 xl:h-85 bg-amber-950 px-12 py-14 lg:p-20 xl:p-30 flex flex-col justify-center items-start">
+    <div className="lg:h-80 xl:h-85 bg-amber-950 px-12 py-14 lg:p-20 xl:p-30 2xl:px-55 2xl:pb-32 flex flex-col justify-center items-start">
         <h2 className="font-bold text-white mb-2 text-[1.3rem] xl:text-[1.8rem]">{r.restaurants}</h2>
-        <p className="text-white opacity-90 xl:text-[1.2rem]">{r.description}</p>
+        <p className="text-white opacity-90 xl:text-[1.2rem] 2xl:text-[1.5rem] 2xl:font-light">{r.description}</p>
       </div>
       </Fragment>
     )
   });
 
   return (
-    <section className="bg-[#726F4E]">
+    <section>
       {renderDetails}
     </section>
   );
