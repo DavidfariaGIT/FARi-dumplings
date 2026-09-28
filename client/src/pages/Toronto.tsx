@@ -17,10 +17,10 @@ export default function Toronto() {
   const { torontoRestaurants } = auth
 
   const renderRest: JSX.Element[] = torontoRestaurants.map((r:Photo ):JSX.Element => {
-    return( <div className={`card-${r.id} h-70 mt-10 md:mt-25 lg:mt-22 w-[95%] lg:w-[40%] lg:h-full lg:mb-10 mx-auto hover:scale-102 hover:shadow-[0_35px_35px_rgba(0,0,0,0.08)]`} key={r.id}>
-            <Link className="flex flex-col h-full justify-end items-center relative" to={`/${r.restaurants}`}>
+    return( <div className={`card-${r.id} bg-[#381111af] h-70 mt-10 md:mt-25 lg:mt-22 w-[95%] lg:w-[40%] lg:h-full lg:mb-10 mx-auto hover:scale-102 hover:shadow-[0_35px_35px_rgba(0,0,0,0.20)] border-b border-white`} key={r.id}>
+            <Link className="flex flex-col h-full justify-end items-center relative" to={`/${r.restaurants}`} aira-label={`view details for the ${r.restaurants} restaurant`}>
             <img className="w-full h-85 md:h-95 object-cover" src={r.image.slice(6)}/>
-            <h2 className="text-white ml-auto pr-5 py-4 text-[2em] font-medium md:text-[3.5rem] xl:text-[2.8rem]">{r.restaurants}</h2>
+            <p className="text-white ml-auto pr-5 py-4 text-[2em] font-medium md:text-[3.5rem] xl:text-[2.8rem]">{r.restaurants}</p>
             </Link>
             </div>
     )
