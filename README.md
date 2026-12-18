@@ -82,7 +82,7 @@ logout uses session destroy and clearCookie to ensure the session is not valid a
 
 <br>
 
-animations are created in GSAP, tailwind for all the styling, SQLite for the database. 
+animations are created in GSAP, Tailwind for all the styling, SQLite for the database. 
 
 
 
