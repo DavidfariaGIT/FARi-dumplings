@@ -39,7 +39,7 @@ I then pass the separate data and photos to the different components using the c
 
 <img width="258" height="283" alt="Screenshot 2026-12-17 at 7 53 26 PM" src="https://github.com/user-attachments/assets/5c76de18-0cec-4d9b-84e1-d1fdef43ee18" />
 
-the component then deconstructs the needed restaurant data from the contextProvider and maps through the data to render the cards for each restaurant/
+the component then deconstructs the needed restaurant data from the contextProvider and maps through the data to render the cards for each restaurant.
 
 <img width="1355" height="189" alt="Screenshot 2026-12-17 at 7 55 51 PM" src="https://github.com/user-attachments/assets/19d179a4-8084-4aa7-bcc4-d9c7a55cf391" />
 
