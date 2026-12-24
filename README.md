@@ -70,7 +70,7 @@ registerUser function deconstructs the username, email and password from the req
 
 <img width="167" height="155" alt="Screenshot 2026-12-17 at 8 17 09 PM" src="https://github.com/user-attachments/assets/e3655a8a-a5d4-4f79-b586-ee75e0f3b67b" />
 
-<br>
+<br><br>
 
 login in works the same way but checks if the users inputted passwords matches the hashed password in the table with bcrypt compare 
 
