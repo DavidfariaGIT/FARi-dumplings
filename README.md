@@ -45,6 +45,11 @@ the component then deconstructs the needed restaurant data from the contextProvi
 
 <br><br>
 
+**Filtering data** <br>
+coming soon.
+
+<br><br>
+
 **Authorization** 
 
 auth is handled with the frontend making api calls with the form data to the server which routes it to the correct controller for register, login, logout.
